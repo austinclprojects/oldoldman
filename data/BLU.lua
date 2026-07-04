@@ -356,6 +356,22 @@ function get_sets()
     back="Rosmerta's Cape",
  }
 
+sets.SavageBlade = {
+    ammo="Aurgelmir Orb",
+    head={ name="Herculean Helm", augments={'Weapon skill damage +5%','DEX+1','Accuracy+2','Attack+14',}},
+    body={ name="Herculean Vest", augments={'Accuracy+5','Enmity+5','Weapon skill damage +5%','Accuracy+18 Attack+18','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+    hands="Jhakri Cuffs +2",
+    legs="Luhlaza Shalwar +3",
+    feet={ name="Herculean Boots", augments={'Accuracy+25 Attack+25','Weapon skill damage +4%','DEX+3','Accuracy+11','Attack+12',}},
+    neck="Sanctity Necklace",
+    waist="Sailfi Belt +1",
+    left_ear="Mache Earring +1",
+    right_ear="Mache Earring +1",
+    left_ring="Chirich Ring",
+    right_ring="Shneddick Ring",
+    back={ name="Rosmerta's Cape", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
+}
+
     sets.Expiacion = {    ammo="Aurgelmir Orb",
     head="Jhakri Coronal +2",
     body={ name="Herculean Vest", augments={'Accuracy+5','Enmity+5','Weapon skill damage +5%','Accuracy+18 Attack+18','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
@@ -1430,7 +1446,9 @@ function pc_JA(spell, act)
 	if spell.type == 'WeaponSkill' then
 		if spell.english == 'Requiescat' then
             ChangeGear(sets.Requiescat[sets.Requiescat.index[Requiescat_ind]])
-		elseif spell.english == 'Expiacion' or spell.english == 'Circle Blade' or spell.english == 'Savage Blade' or spell.english == 'True Strike' or spell.english == 'Judgment'  then
+        elseif spell.english == 'Savage Blade' then
+            ChangeGear(sets.SavageBlade)
+		elseif spell.english == 'Expiacion' or spell.english == 'Circle Blade' or spell.english == 'True Strike' or spell.english == 'Judgment'  then
             ChangeGear(sets.Expiacion[sets.Expiacion.index[Expiacion_ind]])
         elseif spell.english == 'Chant du Cygne' or spell.english == 'Vorpal Blade' then
             ChangeGear(sets.CDC)
