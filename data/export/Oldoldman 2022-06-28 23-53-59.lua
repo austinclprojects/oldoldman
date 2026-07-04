@@ -1,0 +1,15 @@
+sets.exported={
+    main="Homestead Dagger",
+    range="Moonring Blade",
+    head="Mummu Bonnet",
+    body="Shned. Tabard +1",
+    hands="Mummu Wrists",
+    legs="Shned. Tights +1",
+    feet="Mummu Gamashes",
+    neck="Peacock Amulet",
+    waist="Headlong Belt",
+    left_ear="Bloodbead Earring",
+    left_ring="Enlivened Ring",
+    right_ring="Warp Ring",
+    back="Sharpeye Mantle",
+}

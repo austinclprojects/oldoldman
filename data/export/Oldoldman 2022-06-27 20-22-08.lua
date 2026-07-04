@@ -1,0 +1,16 @@
+sets.exported={
+    main="Homestead Dagger",
+    sub="Homestead Blade",
+    range="Moonring Blade",
+    head="Shned. Chapeau +1",
+    body="Shned. Tabard +1",
+    hands="Shned. Gloves +1",
+    legs="Shned. Tights +1",
+    feet="Trotter Boots",
+    neck="Peacock Amulet",
+    waist="Headlong Belt",
+    left_ear="Bloodbead Earring",
+    left_ring="Enlivened Ring",
+    right_ring="Warp Ring",
+    back="Sharpeye Mantle",
+}

@@ -1,0 +1,16 @@
+sets.exported={
+    main="Homestead Blade",
+    sub="Voluspa Sword",
+    head="Shned. Chapeau +1",
+    body="Jhakri Robe",
+    hands="Shned. Gloves +1",
+    legs="Shned. Tights +1",
+    feet="Amalric Nails +1",
+    neck="Mirage Stole +1",
+    waist="Aswang Sash",
+    left_ear="Sortiarius Earring",
+    right_ear="Friomisi Earring",
+    left_ring="Enlivened Ring",
+    right_ring="Warp Ring",
+    back={ name="Cornflower Cape", augments={'MP+20','DEX+1','Accuracy+2','Blue Magic skill +10',}},
+}

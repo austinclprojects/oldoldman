@@ -1,0 +1,17 @@
+sets.exported={
+    main="Kaja Sword",
+    sub="Homestead Blade",
+    range="Moonring Blade",
+    head="Shned. Chapeau +1",
+    body="Shned. Tabard +1",
+    hands="Shned. Gloves +1",
+    legs="Jhakri Slops +2",
+    feet="Aya. Gambieras +2",
+    neck="Sanctity Necklace",
+    waist="Phos Belt",
+    left_ear="Dudgeon Earring",
+    right_ear="Heartseeker Earring",
+    left_ring="Chirich Ring",
+    right_ring="Jhakri Ring",
+    back={ name="Cornflower Cape", augments={'MP+20','DEX+1','Accuracy+2','Blue Magic skill +10',}},
+}

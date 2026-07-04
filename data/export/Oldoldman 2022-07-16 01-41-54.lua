@@ -1,0 +1,17 @@
+sets.exported={
+    main="Kaja Sword",
+    sub="Voluspa Sword",
+    ammo="Aurgelmir Orb",
+    head="Jhakri Coronal +2",
+    body="Jhakri Robe +2",
+    hands="Aya. Manopolas +2",
+    legs="Jhakri Slops +2",
+    feet="Amalric Nails +1",
+    neck="Sanctity Necklace",
+    waist="Aswang Sash",
+    left_ear="Friomisi Earring",
+    right_ear="Sortiarius Earring",
+    left_ring="Chirich Ring",
+    right_ring="Jhakri Ring",
+    back={ name="Cornflower Cape", augments={'MP+20','DEX+1','Accuracy+2','Blue Magic skill +10',}},
+}

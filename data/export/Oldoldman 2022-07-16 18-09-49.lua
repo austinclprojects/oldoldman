@@ -1,0 +1,17 @@
+sets.exported={
+    main="Kaja Sword",
+    sub="Homestead Blade",
+    ammo="Aurgelmir Orb",
+    head="Aya. Zucchetto +2",
+    body={ name="Herculean Vest", augments={'Accuracy+5','Enmity+5','Weapon skill damage +5%','Accuracy+18 Attack+18','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+    hands="Aya. Manopolas +2",
+    legs={ name="Herculean Trousers", augments={'Accuracy+22','STR+10','Accuracy+1 Attack+1','Mag. Acc.+18 "Mag.Atk.Bns."+18',}},
+    feet="Aya. Gambieras +2",
+    neck="Sanctity Necklace",
+    waist="Aswang Sash",
+    left_ear="Friomisi Earring",
+    right_ear="Sortiarius Earring",
+    left_ring="Chirich Ring",
+    right_ring="Jhakri Ring",
+    back={ name="Cornflower Cape", augments={'MP+20','DEX+1','Accuracy+2','Blue Magic skill +10',}},
+}

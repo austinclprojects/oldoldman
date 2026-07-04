@@ -1,0 +1,17 @@
+sets.exported={
+    main="Naegling",
+    sub="Voluspa Knife",
+    range="Wingcutter",
+    head="Mummu Bonnet",
+    body="Meg. Cuirie +1",
+    hands="Mummu Wrists +1",
+    legs="Meg. Chausses +1",
+    feet="Trotter Boots",
+    neck="Sanctity Necklace",
+    waist="Tempus Fugit",
+    left_ear="Dudgeon Earring",
+    right_ear="Heartseeker Earring",
+    left_ring="Enlivened Ring",
+    right_ring="Mummu Ring",
+    back="Toutatis's Cape",
+}

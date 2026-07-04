@@ -1,0 +1,17 @@
+sets.exported={
+    main="Kaja Sword",
+    sub="Kaja Rod",
+    range="Moonring Blade",
+    head="Jhakri Coronal +2",
+    body="Jhakri Robe +2",
+    hands="Jhakri Cuffs +2",
+    legs="Jhakri Slops +2",
+    feet="Aya. Gambieras +2",
+    neck="Sanctity Necklace",
+    waist="Phos Belt",
+    left_ear="Dudgeon Earring",
+    right_ear="Heartseeker Earring",
+    left_ring="Chirich Ring",
+    right_ring="Jhakri Ring",
+    back={ name="Cornflower Cape", augments={'MP+20','DEX+1','Accuracy+2','Blue Magic skill +10',}},
+}

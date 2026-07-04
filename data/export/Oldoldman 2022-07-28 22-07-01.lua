@@ -1,0 +1,17 @@
+sets.exported={
+    main="Naegling",
+    sub={ name="Skinflayer", augments={'Crit.hit rate+3','STR+5','Accuracy+15','Attack+17','DMG:+4',}},
+    ammo="Aurgelmir Orb",
+    head="Meghanada Visor +2",
+    body={ name="Herculean Vest", augments={'Accuracy+5','Enmity+5','Weapon skill damage +5%','Accuracy+18 Attack+18','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+    hands="Meg. Gloves +2",
+    legs="Meg. Chausses +2",
+    feet="Mummu Gamash. +2",
+    neck="Sanctity Necklace",
+    waist="Windbuffet Belt +1",
+    left_ear="Dudgeon Earring",
+    right_ear="Heartseeker Earring",
+    left_ring="Epona's Ring",
+    right_ring="Chirich Ring",
+    back={ name="Toutatis's Cape", augments={'Weapon skill damage +10%',}},
+}

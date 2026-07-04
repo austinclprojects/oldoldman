@@ -1,0 +1,17 @@
+sets.exported={
+    main="Naegling",
+    sub="Kaja Rod",
+    ammo="Aurgelmir Orb",
+    head="Aya. Zucchetto +2",
+    body="Ayanmo Corazza +2",
+    hands="Aya. Manopolas +2",
+    legs="Aya. Cosciales +2",
+    feet="Aya. Gambieras +2",
+    neck="Sanctity Necklace",
+    waist="Windbuffet Belt +1",
+    left_ear="Dudgeon Earring",
+    right_ear="Heartseeker Earring",
+    left_ring="Chirich Ring",
+    right_ring="Ayanmo Ring",
+    back={ name="Rosmerta's Cape", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%',}},
+}

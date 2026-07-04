@@ -1,0 +1,17 @@
+sets.exported={
+    main="Naegling",
+    sub="Kaja Rod",
+    ammo="Aurgelmir Orb",
+    head="Jhakri Coronal +2",
+    body={ name="Herculean Vest", augments={'Accuracy+5','Enmity+5','Weapon skill damage +5%','Accuracy+18 Attack+18','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+    hands="Jhakri Cuffs +2",
+    legs="Jhakri Slops +2",
+    feet="Jhakri Pigaches +2",
+    neck="Sanctity Necklace",
+    waist="Windbuffet Belt +1",
+    left_ear="Dudgeon Earring",
+    right_ear="Heartseeker Earring",
+    left_ring="Chirich Ring",
+    right_ring="Ayanmo Ring",
+    back={ name="Rosmerta's Cape", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%',}},
+}

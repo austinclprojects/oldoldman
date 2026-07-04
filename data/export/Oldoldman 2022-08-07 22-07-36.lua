@@ -1,0 +1,18 @@
+sets.exported={
+    main="Naegling",
+    sub="Voluspa Knife",
+    range={ name="Compensator", augments={'DMG:+15','Rng.Atk.+15','"Mag.Atk.Bns."+15',}},
+    ammo="Adlivun Bullet",
+    head={ name="Lanun Tricorne +1", augments={'Enhances "Winning Streak" effect',}},
+    body="Meg. Cuirie +2",
+    hands="Meg. Gloves +2",
+    legs="Mummu Kecks +2",
+    feet="Meg. Jam. +2",
+    neck="Sanctity Necklace",
+    waist="Windbuffet Belt +1",
+    left_ear="Mache Earring +1",
+    right_ear="Mache Earring +1",
+    left_ring="Barataria Ring",
+    right_ring="Epona's Ring",
+    back="Navarch's Mantle",
+}

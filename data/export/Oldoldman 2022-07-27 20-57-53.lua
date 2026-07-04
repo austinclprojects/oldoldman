@@ -1,0 +1,17 @@
+sets.exported={
+    main="Naegling",
+    sub="Voluspa Knife",
+    ammo="Aurgelmir Orb",
+    head="Mummu Bonnet",
+    body={ name="Herculean Vest", augments={'Accuracy+5','Enmity+5','Weapon skill damage +5%','Accuracy+18 Attack+18','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+    hands="Mummu Wrists +1",
+    legs="Shned. Tights +1",
+    feet="Trotter Boots",
+    neck="Sanctity Necklace",
+    waist="Aquiline Belt",
+    left_ear="Hecate's Earring",
+    right_ear="Friomisi Earring",
+    left_ring="Enlivened Ring",
+    right_ring="Shiva Ring +1",
+    back="Toutatis's Cape",
+}

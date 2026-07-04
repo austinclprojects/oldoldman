@@ -1,0 +1,17 @@
+sets.exported={
+    main="Naegling",
+    sub={ name="Skinflayer", augments={'Crit.hit rate+3','STR+5','Accuracy+15','Attack+17','DMG:+4',}},
+    ammo="Aurgelmir Orb",
+    head="Mummu Bonnet +1",
+    body="Mummu Jacket +2",
+    hands="Mummu Wrists +2",
+    legs="Meg. Chausses +2",
+    feet="Mummu Gamash. +2",
+    neck="Sanctity Necklace",
+    waist="Windbuffet Belt +1",
+    left_ear="Dudgeon Earring",
+    right_ear="Heartseeker Earring",
+    left_ring="Epona's Ring",
+    right_ring="Chirich Ring",
+    back={ name="Toutatis's Cape", augments={'Weapon skill damage +10%',}},
+}

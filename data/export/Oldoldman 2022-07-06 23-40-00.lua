@@ -1,0 +1,17 @@
+sets.exported={
+    main="Skinflayer",
+    sub="Voluspa Knife",
+    range="Wingcutter",
+    head="Mummu Bonnet",
+    body="Mummu Jacket",
+    hands="Mummu Wrists +1",
+    legs="Mummu Kecks",
+    feet="Mummu Gamash. +1",
+    neck="Peacock Amulet",
+    waist="Phos Belt",
+    left_ear="Dudgeon Earring",
+    right_ear="Heartseeker Earring",
+    left_ring="Enlivened Ring",
+    right_ring="Mummu Ring",
+    back="Toutatis's Cape",
+}
