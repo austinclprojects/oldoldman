@@ -210,7 +210,7 @@ function get_sets()
 
     sets.DT.DT = {
 
-    ammo="Aurgelmir Orb",
+    ammo="Staunch Tathlum",
     head="Aya. Zucchetto +2",
     body="Ayanmo Corazza +2",
     hands="Aya. Manopolas +2",
@@ -218,11 +218,12 @@ function get_sets()
     feet="Aya. Gambieras +2",
     neck="Sanctity Necklace",
     waist="Windbuffet Belt +1",
-    left_ear="Mache Earring +1",
+    left_ear="Alabaster Earring",
     right_ear="Mache Earring +1",
-    left_ring="Chirich Ring",
+    left_ring="Murky Ring",
     right_ring="Ayanmo Ring",
-    back="Rosmerta's Cape",
+    back={ name="Rosmerta's Cape", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
+
 }
 
     sets.DT.Hybrid = {
@@ -366,7 +367,7 @@ sets.SavageBlade = {
     neck="Sanctity Necklace",
     waist="Sailfi Belt +1",
     left_ear="Mache Earring +1",
-    right_ear="Mache Earring +1",
+    right_ear="Moonshade Earring",
     left_ring="Chirich Ring",
     right_ring="Shneddick Ring",
     back={ name="Rosmerta's Cape", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%','Phys. dmg. taken-10%',}},

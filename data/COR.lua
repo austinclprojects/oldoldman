@@ -134,15 +134,16 @@ function user_setup()
     state.WeaponskillMode:options('Normal', 'Acc')
     state.IdleMode:options('Normal', 'DT', 'Refresh')
 
-    state.WeaponSet = M{['description']='Weapon Set', 'DeathPenalty_M', 'DeathPenalty_R', 'Armageddon_M', 'Armageddon_R', 'Fomalhaut_M', 'Fomalhaut_R', 'Ataktos'}
+    state.WeaponSet = M{['description']='Weapon Set', 'Naegling', 'Dagger'}
     -- state.CP = M(false, "Capacity Points Mode")
     state.WeaponLock = M(false, 'Weapon Lock')
 
+    -- Ammo: only Adlivun Bullet is owned (Devastating/Living bullets are not).
     gear.RAbullet = "Adlivun Bullet"
-    gear.RAccbullet = "Devastating Bullet"
+    gear.RAccbullet = "Adlivun Bullet"
     gear.WSbullet = "Adlivun Bullet"
-    gear.MAbullet = "Living Bullet"
-    gear.QDbullet = "Living Bullet"
+    gear.MAbullet = "Adlivun Bullet"
+    gear.QDbullet = "Adlivun Bullet"
     options.ammo_warning_limit = 10
 
     -- Additional local binds
@@ -249,220 +250,246 @@ end
 function init_gear_sets()
 
     ------------------------------------------------------------------------------------------------
+    -- Augmented / variable gear definitions (based on items actually owned by Oldoldman).
+    -- NOTE: The original template referenced many items/augments not in this character's
+    -- inventory (Malignance, Lanun +3, Laksamana +3, Chasseur +1, Oshosi +1, Death Penalty,
+    -- Armageddon, Fomalhaut, Ataktos, Devastating/Living bullets, multiple capes, etc.).
+    -- Everything below uses only owned gear, optimized for what is available.
+    ------------------------------------------------------------------------------------------------
+
+    -- Ammo: only Adlivun Bullet is owned. RAcc/WS/MA/QD bullets all default to it.
+    -- (gear.RAbullet / RAccbullet / WSbullet / MAbullet / QDbullet are set in user_setup())
+    gear.MeleeAmmo = "Aurgelmir Orb"  -- STR+5 DEX+5 VIT+5 Attack+7 "Store TP"+4 (sword/dagger WS do not consume ammo)
+
+    -- Capes: a single Rosmerta's Cape is owned (STR+20 / Acc+20 Atk+20 / WSD+10% / PDT-10%).
+    local Cape_WSD = {name="Rosmerta's Cape", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%','Phys. dmg. taken-10%'}}
+    gear.COR_WS1_Cape = Cape_WSD  -- magical WS (Wildfire / Leaden Salute / Aeolian Edge)
+    gear.COR_WS2_Cape = Cape_WSD  -- Savage Blade
+    gear.COR_WS3_Cape = Cape_WSD  -- Last Stand
+    gear.COR_TP_Cape  = Cape_WSD
+    gear.COR_RA_Cape  = Cape_WSD
+    gear.COR_SNP_Cape = "Navarch's Mantle"  -- "Enhances Snapshot" effect (owned)
+    gear.COR_DW_Cape  = Cape_WSD
+
+    -- Herculean (owned augments)
+    gear.Herc_WSD_head = {name="Herculean Helm", augments={'Weapon skill damage +5%','DEX+1','Accuracy+2','Attack+14'}}
+    gear.Herc_MAB_head = gear.Herc_WSD_head            -- helm has base MAB+10; no dedicated MAB head owned
+    gear.Herc_STP_head = "Meghanada Visor +2"
+    gear.Herc_Idle_head = "Meghanada Visor +2"
+    gear.Herc_TH_hands = "Meg. Gloves +2"              -- no TH Herculean gloves owned
+    gear.Herc_MAB_legs = {name="Herculean Trousers", augments={'Accuracy+22','STR+10','Accuracy+1 Attack+1','Mag. Acc.+18 "Mag.Atk.Bns."+18'}}
+    gear.Herc_WSD_legs = gear.Herc_MAB_legs
+    gear.Herc_WS_legs  = gear.Herc_MAB_legs
+    gear.Herc_RA_legs  = "Meg. Chausses +2"
+    gear.Herc_TA_feet  = {name="Herculean Boots", augments={'Accuracy+25 Attack+25','Weapon skill damage +4%','DEX+3','Accuracy+11','Attack+12'}}
+
+    -- Adhemar (owned: Jacket +1 body, Wrist. +1 hands; head/legs not owned)
+    gear.Adhemar_B_head = "Meghanada Visor +2"
+    gear.Adhemar_B_body = {name="Adhemar Jacket +1", augments={'DEX+12','AGI+12','Accuracy+20'}}
+    gear.Adhemar_B_hands = {name="Adhemar Wrist. +1", augments={'DEX+12','AGI+12','Accuracy+20'}}
+    gear.Adhemar_A_hands = gear.Adhemar_B_hands
+    gear.Adhemar_D_legs = "Meg. Chausses +2"
+
+    -- Taeon (only unaugmented Boots owned)
+    gear.Taeon_FC_body = "Ayanmo Corazza +2"
+    gear.Taeon_Phalanx_body = "Meg. Cuirie +2"
+    gear.Taeon_Phalanx_feet = "Meg. Jam. +2"
+    gear.Taeon_DW_feet = "Taeon Boots"  -- base "Dual Wield"+4
+
+    ------------------------------------------------------------------------------------------------
     ---------------------------------------- Precast Sets ------------------------------------------
     ------------------------------------------------------------------------------------------------
 
-    sets.precast.JA['Snake Eye'] = {legs="Lanun Trews +3"}
-    sets.precast.JA['Wild Card'] = {feet="Lanun Bottes +3"}
-    sets.precast.JA['Random Deal'] = {body="Lanun Frac +3"}
+    -- Job ability enhancement gear. The Lanun +3 pieces that enhance these are not owned,
+    -- so these are left empty (current TP/idle gear is kept).
+    sets.precast.JA['Snake Eye'] = {}
+    sets.precast.JA['Wild Card'] = {}
+    sets.precast.JA['Random Deal'] = {}
 
     sets.precast.CorsairRoll = {
-        head="Lanun Tricorne +1",
-        body="Malignance Tabard", --9/9
-        hands="Chasseur's Gants +1",
-        legs="Desultor Tassets",
-        feet="Malignance Boots", --4/0
-        neck="Regal Necklace",
-        ear1="Odnowa Earring +1", --3/5
-        ear2="Etiolation Earring", --0/3
-        ring1="Barataria Ring", --7/(-1)
-        ring2="Defending Ring", --10/10
-        back=gear.COR_SNP_Cape,
-        waist="Flume Belt +1", --4/0
+        head="Lanun Tricorne +1",          -- "Phantom Roll" effects +50 (owned)
+        body="Ayanmo Corazza +2",          -- Damage taken-6%, Haste+4%
+        hands="Aya. Manopolas +2",
+        legs="Aya. Cosciales +2",          -- Fast Cast+6
+        feet="Aya. Gambieras +2",
+        neck="Sanctity Necklace",
+        ear1="Mache Earring +1",
+        ear2="Mache Earring +1",
+        ring1="Ayanmo Ring",               -- Damage taken-3
+        ring2="Murky Ring",                -- Damage taken-10
+        back=gear.COR_TP_Cape,
+        waist="Flume Belt",                -- Physical Damage taken-4
         }
 
-    sets.precast.CorsairRoll.Duration = {main={name="Rostam", bag="wardrobe"}, range="Compensator"}
-    sets.precast.CorsairRoll.LowerDelay = {back="Gunslinger's Cape"}
-    sets.precast.CorsairRoll["Caster's Roll"] = set_combine(sets.precast.CorsairRoll, {legs="Chas. Culottes +1"})
-    sets.precast.CorsairRoll["Courser's Roll"] = set_combine(sets.precast.CorsairRoll, {feet="Chass. Bottes +1"})
-    sets.precast.CorsairRoll["Blitzer's Roll"] = set_combine(sets.precast.CorsairRoll, {head="Chass. Tricorne +1"})
-    sets.precast.CorsairRoll["Tactician's Roll"] = set_combine(sets.precast.CorsairRoll, {body="Chasseur's Frac +1"})
-    sets.precast.CorsairRoll["Allies' Roll"] = set_combine(sets.precast.CorsairRoll, {hands="Chasseur's Gants +1"})
-
-    sets.precast.LuzafRing = {ring1="Luzaf's Ring"}
-    sets.precast.FoldDoubleBust = {hands="Lanun Gants +3"}
+    sets.precast.CorsairRoll.Duration = {}                 -- no roll-bonus weapon swap (keep Naegling/Rostam)
+    sets.precast.CorsairRoll.LowerDelay = {}               -- Gunslinger's Cape not owned
+    sets.precast.LuzafRing = {ring1="Luzaf's Ring"}        -- acquire to use Luzaf's Ring toggle
+    sets.precast.FoldDoubleBust = {}                       -- Lanun Gants +3 not owned
 
     sets.precast.Waltz = {
-        body="Passion Jacket",
-        ring1="Asklepian Ring",
-        waist="Gishdubar Sash",
+        body="Ayanmo Corazza +2",
+        ring1="Chirich Ring",
+        waist="Flume Belt",
         }
-
     sets.precast.Waltz['Healing Waltz'] = {}
 
     sets.precast.FC = {
-        head="Carmine Mask +1", --14
-        body=gear.Taeon_FC_body, --9
-        hands="Leyline Gloves", --8
-        legs="Rawhide Trousers", --5
-        feet="Carmine Greaves +1", --8
-        neck="Orunmila's Torque", --5
-        ear1="Loquacious Earring", --2
-        ear2="Enchntr. Earring +1", --2
-        ring1="Weather. Ring +1", --6(4)
-        ring2="Kishar Ring", --4
+        head="Herculean Helm",          -- base Fast Cast+7
+        body="Ayanmo Corazza +2",
+        hands="Aya. Manopolas +2",
+        legs="Aya. Cosciales +2",       -- Fast Cast+6
+        feet="Aya. Gambieras +2",
+        neck="Sanctity Necklace",
+        ear1="Mache Earring +1",
+        ear2="Sortiarius Earring",
+        ring1="Chirich Ring",
+        ring2="Rajas Ring",
+        back=gear.COR_TP_Cape,
+        waist="Windbuffet Belt +1",
         }
 
     sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, {
-        body="Passion Jacket",
-        ring1="Lebeche Ring",
+        legs="Aya. Cosciales +2",
         })
 
     -- (10% Snapshot from JP Gifts)
     sets.precast.RA = {
         ammo=gear.RAbullet,
-        head="Chasseur's Tricorne +1", --0/14
-        body="Oshosi Vest +1", --14/0
-        hands="Lanun Gants +3", --13/0
-        legs=gear.Adhemar_D_legs, --10/13
-        feet="Meg. Jam. +2", --10/0
-        neck="Comm. Charm +2", --4/0
-        back=gear.COR_SNP_Cape, --10/0
-        waist="Yemaya Belt", --0/5
-        } --61/32
+        head="Lanun Tricorne +1",       -- Snapshot (AF head)
+        body=gear.Adhemar_B_body,
+        hands="Iuitl Wristbands",       -- Enhances "Snapshot" effect
+        legs="Meg. Chausses +2",
+        feet="Meg. Jam. +2",            -- Snapshot+10
+        neck="Ocachi Gorget",           -- Ranged Attack+25, Store TP+5
+        ear1="Mache Earring +1",
+        ear2="Mache Earring +1",
+        ring1="Chirich Ring",
+        ring2="Rajas Ring",
+        back=gear.COR_SNP_Cape,         -- Navarch's Mantle (Snapshot)
+        waist="Windbuffet Belt +1",
+        }
 
     sets.precast.RA.Flurry1 = set_combine(sets.precast.RA, {
-        body="Laksa. Frac +3", --0/20
-        }) --47/52
-
+        body=gear.Adhemar_B_body,
+        })
     sets.precast.RA.Flurry2 = set_combine(sets.precast.RA.Flurry1, {
-        hands="Carmine Fin. Ga. +1", --8/11
-        feet="Pursuer's Gaiters", --0/10
-        }) --32/73
+        feet="Meg. Jam. +2",
+        })
 
 
     ------------------------------------------------------------------------------------------------
     ------------------------------------- Weapon Skill Sets ----------------------------------------
     ------------------------------------------------------------------------------------------------
 
+    -- Physical melee WS base (Savage Blade / Swift Blade). Sword WS do not consume ammo,
+    -- so a stat tathlum (Aurgelmir Orb) is used.
     sets.precast.WS = {
-        ammo=gear.WSbullet,
-        head="Lanun Tricorne +3",
-        body="Laksa. Frac +3",
-        hands="Meg. Gloves +2",
-        legs=gear.Herc_RA_legs,
-        feet="Lanun Bottes +3",
-        neck="Fotia Gorget",
-        ear1="Moonshade Earring",
-        ear2="Ishvara Earring",
-        ring1="Dingir Ring",
-        ring2="Epaminondas's Ring",
-        back=gear.COR_WS3_Cape,
-        waist="Fotia Belt",
+        ammo=gear.MeleeAmmo,
+        head=gear.Herc_WSD_head,        -- WSD+5%
+        body="Herculean Vest",          -- WSD+5% / MAB+16 / Acc+18 Atk+18
+        hands="Meg. Gloves +2",         -- Weapon skill damage +7%
+        legs=gear.Herc_WS_legs,         -- Str+10 / Acc+22
+        feet=gear.Herc_TA_feet,         -- WSD+4%
+        neck="Sanctity Necklace",       -- Acc+10 Atk+10 MAB+10
+        ear1="Moonshade Earring",       -- TP bonus
+        ear2="Mache Earring +1",        -- DEX+8 Acc+10
+        ring1="Rajas Ring",             -- STR / Store TP+5
+        ring2="Ayanmo Ring",            -- Acc+6 Atk+6 Damage taken-3
+        back=gear.COR_WS2_Cape,         -- WSD+10%
+        waist="Caudata Belt",           -- Attack+15 / WS Acc+10
         }
 
     sets.precast.WS.Acc = set_combine(sets.precast.WS, {
         ammo=gear.RAccbullet,
-        feet="Meg. Jam. +2",
-        ear1="Beyla Earring",
-        ear2="Telos Earring",
-        neck="Iskur Gorget",
-        ring2="Hajduk Ring +1",
-        waist="K. Kachina Belt +1",
+        ear2="Mache Earring +1",
+        ring2="Ayanmo Ring",
         })
 
-    sets.precast.WS['Last Stand'] = sets.precast.WS
-
+    sets.precast.WS['Last Stand'] = {
+        ammo=gear.WSbullet,
+        head=gear.Herc_WSD_head,        -- WSD+5% / Rng.Atk+15
+        body=gear.Adhemar_B_body,       -- Acc/Rng.Acc+35
+        hands=gear.Adhemar_B_hands,     -- Rng.Acc+32 / Store TP+7
+        legs="Meg. Chausses +2",        -- Rng.Acc+49
+        feet=gear.Herc_TA_feet,         -- WSD+4% / Rng.Acc+10
+        neck="Ocachi Gorget",           -- Ranged Attack+25
+        ear1="Moonshade Earring",
+        ear2="Mache Earring +1",
+        ring1="Rajas Ring",
+        ring2="Ayanmo Ring",
+        back=gear.COR_WS3_Cape,         -- WSD+10%
+        waist="Caudata Belt",
+        }
     sets.precast.WS['Last Stand'].Acc = set_combine(sets.precast.WS['Last Stand'], {
-        ammo=gear.RAccbullet,
-        neck="Iskur Gorget",
-        ear1="Beyla Earring",
-        ear2="Telos Earring",
-        ring2="Hajduk Ring +1",
-        waist="K. Kachina Belt +1",
+        head="Meghanada Visor +2",      -- Rng.Acc+48
+        legs="Meg. Chausses +2",
+        ring2="Ayanmo Ring",
         })
 
+    -- Magical WS base (Wildfire / Hot Shot). Full MAB loadout.
     sets.precast.WS['Wildfire'] = {
         ammo=gear.MAbullet,
-        head=gear.Herc_MAB_head,
-        body="Lanun Frac +3",
-        hands="Carmine Fin. Ga. +1",
-        legs=gear.Herc_WSD_legs,
-        feet="Lanun Bottes +3",
-        neck="Comm. Charm +2",
-        ear1="Crematio Earring",
-        ear2="Friomisi Earring",
-        ring1="Dingir Ring",
-        ring2="Epaminondas's Ring",
-        back=gear.COR_WS1_Cape,
-        waist="Skrymir Cord +1",
+        head="Jhakri Coronal +2",       -- MAB+41
+        body="Jhakri Robe +2",          -- MAB+43
+        hands="Jhakri Cuffs +2",        -- MAB+40 / WSD+7%
+        legs="Jhakri Slops +2",         -- MAB+42
+        feet="Amalric Nails +1",        -- MAB+32 / Magic Damage+20
+        neck="Sanctity Necklace",       -- MAB+10 / MACC+10
+        ear1="Moonshade Earring",       -- TP bonus
+        ear2="Friomisi Earring",        -- MAB+10
+        ring1="Moon Ring",              -- MAB+7
+        ring2="Shiva Ring +1",          -- INT+9 / MAB+3
+        back=gear.COR_WS1_Cape,         -- WSD+10%
+        waist="Aswang Sash",            -- MAB+3 / Magic Crit+5%
         }
-
     sets.precast.WS['Hot Shot'] = sets.precast.WS['Wildfire']
 
     sets.precast.WS['Leaden Salute'] = set_combine(sets.precast.WS['Wildfire'], {
-        head="Pixie Hairpin +1",
+        head="Jhakri Coronal +2",       -- no Pixie Hairpin +1 owned; keep MAB head
         ear1="Moonshade Earring",
-        ring1="Archon Ring",
         })
 
     sets.precast.WS['Evisceration'] = {
-        head=gear.Adhemar_B_head,
-        body="Abnoba Kaftan",
-        hands="Mummu Wrists +2",
-        legs="Zoar Subligar +1",
-        feet="Mummu Gamash. +2",
-        neck="Fotia Gorget",
-        ear1="Mache Earring +1",
-        ear2="Odr Earring",
-        ring1="Regal Ring",
-        ring2="Mummu Ring",
-        back=gear.COR_TP_Cape,
-        waist="Fotia Belt",
+        ammo=gear.MeleeAmmo,
+        head="Mummu Bonnet +2",         -- Crit rate+5
+        body="Mummu Jacket +2",         -- Crit rate+9 / Store TP+6
+        hands="Mummu Wrists +2",        -- DA+6 / Crit rate+6
+        legs="Mummu Kecks +2",          -- Crit rate+7 / Damage taken-5
+        feet="Mummu Gamash. +2",        -- Crit rate+5
+        neck="Sanctity Necklace",
+        ear1="Moonshade Earring",
+        ear2="Mache Earring +1",
+        ring1="Rajas Ring",
+        ring2="Mummu Ring",             -- Crit rate+3
+        back=gear.COR_WS2_Cape,
+        waist="Caudata Belt",
         }
-
     sets.precast.WS['Evisceration'].Acc = set_combine(sets.precast.WS['Evisceration'], {
         head="Meghanada Visor +2",
         body=gear.Adhemar_B_body,
-        legs=gear.Herc_WS_legs,
         })
 
-    sets.precast.WS['Savage Blade'] = set_combine(sets.precast.WS, {
-        head=gear.Herc_WSD_head,
-        hands="Meg. Gloves +2",
-        legs=gear.Herc_WS_legs,
-        neck="Comm. Charm +2",
-        ring1="Regal Ring",
-        ring2="Epaminondas's Ring",
-        back=gear.COR_WS2_Cape,
-        waist="Sailfi Belt +1",
-        })
-
+    sets.precast.WS['Savage Blade'] = sets.precast.WS
     sets.precast.WS['Savage Blade'].Acc = set_combine(sets.precast.WS['Savage Blade'], {
-        body="Meg. Cuirie +2",
-        ear2="Telos Earring",
+        head="Meghanada Visor +2",      -- more Acc
+        ear2="Mache Earring +1",
         })
 
     sets.precast.WS['Swift Blade'] = set_combine(sets.precast.WS, {
-        head=gear.Adhemar_B_head,
-        body=gear.Adhemar_B_body,
-        hands=gear.Adhemar_B_hands,
-        legs="Meg. Chausses +2",
-        feet=gear.Herc_TA_feet,
-        ear1="Cessance Earring",
-        ear2="Brutal Earring",
-        ring1="Regal Ring",
-        ring2="Epona's Ring",
-        back=gear.COR_WS2_Cape,
+        head=gear.Herc_WSD_head,
+        hands="Meg. Gloves +2",
+        legs=gear.Herc_WS_legs,
+        ear2="Mache Earring +1",
+        ring2="Ayanmo Ring",
         })
-
     sets.precast.WS['Swift Blade'].Acc = set_combine(sets.precast.WS['Swift Blade'], {
         head="Meghanada Visor +2",
-        hands=gear.Adhemar_A_hands,
-        ear2="Telos Earring",
         })
 
     sets.precast.WS['Requiescat'] = set_combine(sets.precast.WS['Swift Blade'], {
-        hands="Meg. Gloves +2",
         ear1="Moonshade Earring",
-        ear2="Telos Earring",
-        ring2="Rufescent Ring",
-        }) --MND
-
-    sets.precast.WS['Requiescat'].Acc = set_combine(sets.precast.WS['Requiescat'], {
-        head="Meghanada Visor +2",
-        ear1="Cessance Earring",
-        })
+        ear2="Mache Earring +1",
+        }) -- MND mod; limited MND gear owned
 
     sets.precast.WS['Aeolian Edge'] = set_combine(sets.precast.WS['Wildfire'], {
         ammo=gear.QDbullet,
@@ -476,144 +503,150 @@ function init_gear_sets()
     sets.midcast.FastRecast = sets.precast.FC
 
     sets.midcast.SpellInterrupt = {
-        body=gear.Taeon_Phalanx_body, --10
-        hands="Rawhide Gloves", --15
-        legs="Carmine Cuisses +1", --20
-        feet=gear.Taeon_Phalanx_feet, --10
-        neck="Loricate Torque +1", --5
-        ear1="Halasz Earring", --5
-        ear2="Magnetic Earring", --8
-        ring2="Evanescence Ring", --5
-        waist="Rumination Sash", --10
+        body="Ayanmo Corazza +2",
+        hands="Aya. Manopolas +2",
+        legs="Aya. Cosciales +2",
+        feet="Aya. Gambieras +2",
+        neck="Sanctity Necklace",
+        ear1="Mache Earring +1",
+        ear2="Sortiarius Earring",
+        ring1="Chirich Ring",
+        ring2="Murky Ring",
+        waist="Flume Belt",
         }
-
     sets.midcast.Utsusemi = sets.midcast.SpellInterrupt
 
     sets.midcast.Cure = {
-        neck="Incanter's Torque",
-        ear1="Roundel Earring",
-        ear2="Mendi. Earring",
-        ring1="Lebeche Ring",
-        ring2="Haoma's Ring",
-        waist="Bishop's Sash",
+        neck="Sanctity Necklace",
+        ear1="Mache Earring +1",
+        ear2="Sortiarius Earring",
+        ring1="Chirich Ring",
+        ring2="Rajas Ring",
+        waist="Flume Belt",
         }
 
-    sets.midcast.Utsusemi = sets.midcast.SpellInterrupt
-
+    -- Quick Draw (magical JA). Pure MAB; WSD does not apply to QD, so use Argocham. Mantle (MAB+12).
     sets.midcast.CorsairShot = {
         ammo=gear.QDbullet,
-        head=gear.Herc_MAB_head,
-        body="Lanun Frac +3",
-        hands="Carmine Fin. Ga. +1",
-        legs=gear.Herc_MAB_legs,
-        feet="Lanun Bottes +3",
-        neck="Baetyl Pendant",
-        ear1="Crematio Earring",
-        ear2="Friomisi Earring",
-        ring1="Dingir Ring",
-        ring2={name="Fenrir Ring +1", bag="wardrobe4"},
-        back=gear.COR_WS1_Cape,
-        waist="Skrymir Cord +1",
+        head="Jhakri Coronal +2",       -- MAB+41
+        body="Jhakri Robe +2",          -- MAB+43
+        hands="Jhakri Cuffs +2",        -- MAB+40
+        legs="Jhakri Slops +2",         -- MAB+42
+        feet="Jhakri Pigaches +2",      -- MAB+39
+        neck="Sanctity Necklace",       -- MAB+10 / MACC+10
+        ear1="Friomisi Earring",        -- MAB+10
+        ear2="Sortiarius Earring",      -- MAB+6
+        ring1="Moon Ring",              -- MAB+7
+        ring2="Shiva Ring +1",          -- MAB+3 / INT+9
+        back="Argocham. Mantle",        -- MAB+12
+        waist="Aswang Sash",            -- MAB+3
         }
 
     sets.midcast.CorsairShot.STP = {
         ammo=gear.QDbullet,
-        head="Malignance Chapeau",
-        body="Malignance Tabard",
-        hands="Malignance Gloves",
-        legs="Malignance Tights",
-        feet="Malignance Boots",
-        neck="Iskur Gorget",
-        ear1="Dedition Earring",
-        ear2="Telos Earring",
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
+        head="Meghanada Visor +2",
+        body="Ayanmo Corazza +2",
+        hands=gear.Adhemar_B_hands,     -- Store TP+7
+        legs="Meg. Chausses +2",
+        feet="Meg. Jam. +2",
+        neck="Ocachi Gorget",           -- Store TP+5
+        ear1="Mache Earring +1",
+        ear2="Mache Earring +1",
+        ring1="Chirich Ring",           -- Store TP+5
+        ring2="Rajas Ring",             -- Store TP+5
         back=gear.COR_RA_Cape,
-        waist="Kentarch Belt +1",
+        waist="Windbuffet Belt +1",
         }
 
     sets.midcast.CorsairShot['Light Shot'] = {
         ammo=gear.RAccbullet,
-        head="Laksa. Tricorne +3",
-        body="Malignance Tabard",
-        hands="Laksa. Gants +3",
-        legs="Malignance Tights",
-        feet="Laksa. Bottes +3",
-        neck="Comm. Charm +2",
-        ear1="Enchntr. Earring +1",
-        ear2="Digni. Earring",
-        ring1="Regal Ring",
-        ring2="Weather. Ring +1",
-        back=gear.COR_WS1_Cape,
-        waist="K. Kachina Belt +1",
+        head="Meghanada Visor +2",      -- high MACC/Acc
+        body="Ayanmo Corazza +2",
+        hands=gear.Adhemar_B_hands,
+        legs="Meg. Chausses +2",
+        feet="Meg. Jam. +2",
+        neck="Sanctity Necklace",       -- MACC+10
+        ear1="Mache Earring +1",
+        ear2="Sortiarius Earring",
+        ring1="Ayanmo Ring",
+        ring2="Chirich Ring",
+        back=gear.COR_RA_Cape,
+        waist="Windbuffet Belt +1",
         }
-
     sets.midcast.CorsairShot['Dark Shot'] = sets.midcast.CorsairShot['Light Shot']
-    sets.midcast.CorsairShot.Enhance = {body="Mirke Wardecors", feet="Chass. Bottes +1"}
+    sets.midcast.CorsairShot.Enhance = {body="Ayanmo Corazza +2", feet="Meg. Jam. +2"}  -- no QD-enhance body owned
 
-    -- Ranged gear
+    -- Ranged (midcast) TP gear
     sets.midcast.RA = {
         ammo=gear.RAbullet,
-        head="Malignance Chapeau",
-        body="Malignance Tabard",
-        hands="Malignance Gloves",
-        legs="Malignance Tights",
-        feet="Malignance Boots",
-        neck="Iskur Gorget",
-        ear1="Enervating Earring",
-        ear2="Telos Earring",
-        ring1="Dingir Ring",
-        ring2="Ilabrat Ring",
+        head="Meghanada Visor +2",      -- Rng.Acc+48 / Rng.Atk+44
+        body=gear.Adhemar_B_body,       -- Rng.Acc+35
+        hands=gear.Adhemar_B_hands,     -- Rng.Acc+32 / Store TP+7
+        legs="Meg. Chausses +2",        -- Rng.Acc+49
+        feet="Meg. Jam. +2",            -- Rng.Acc+46 / Snapshot+10
+        neck="Ocachi Gorget",           -- Rng.Atk+25 / Store TP+5
+        ear1="Mache Earring +1",
+        ear2="Mache Earring +1",
+        ring1="Chirich Ring",           -- Store TP+5
+        ring2="Rajas Ring",             -- Store TP+5
         back=gear.COR_RA_Cape,
-        waist="Yemaya Belt",
+        waist="Windbuffet Belt +1",     -- TA+2 / QA+2
         }
 
     sets.midcast.RA.Acc = set_combine(sets.midcast.RA, {
         ammo=gear.RAccbullet,
-        ear1="Beyla Earring",
-        ring2="Hajduk Ring +1",
+        head="Aya. Zucchetto +2",
+        body="Ayanmo Corazza +2",
+        legs="Aya. Cosciales +2",
+        ring2="Ayanmo Ring",
         })
 
     sets.midcast.RA.HighAcc = set_combine(sets.midcast.RA.Acc, {
-        legs="Laksa. Trews +3",
-        ring1="Regal Ring",
-        waist="K. Kachina Belt +1",
+        head="Shned. Chapeau +1",
+        body="Shned. Tabard +1",
+        hands="Shned. Gloves +1",
+        legs="Shned. Tights +1",
+        feet="Shned. Boots +1",
+        neck="Peacock Amulet",          -- Acc+10 / Rng.Acc+10
+        ring1="Ayanmo Ring",
         })
 
     sets.midcast.RA.Critical = set_combine(sets.midcast.RA, {
-        head="Meghanada Visor +2",
+        head="Mummu Bonnet +2",
         body="Mummu Jacket +2",
         hands="Mummu Wrists +2",
         legs="Mummu Kecks +2",
-        feet="Osh. Leggings +1",
-        ring1="Begrudging Ring",
-        ring2="Mummu Ring",
-        waist="K. Kachina Belt +1",
+        feet="Mummu Gamash. +2",
+        ring1="Mummu Ring",
+        ring2="Epona's Ring",
+        waist="Windbuffet Belt +1",
         })
 
     sets.midcast.RA.STP = set_combine(sets.midcast.RA, {
-        ear1="Dedition Earring",
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
+        neck="Ocachi Gorget",
+        ring1="Chirich Ring",
+        ring2="Rajas Ring",
         })
 
     sets.TripleShot = {
-        head="Oshosi Mask +1", --5
-        body="Chasseur's Frac +1", --12
-        hands="Lanun Gants +3",
-        legs="Osh. Trousers +1", --6
-        feet="Osh. Leggings +1", --3
-        } --27
+        head="Meghanada Visor +2",
+        body=gear.Adhemar_B_body,
+        hands=gear.Adhemar_B_hands,
+        legs="Meg. Chausses +2",
+        feet="Meg. Jam. +2",
+        back="Camulus's Mantle",        -- Triple Shot+5
+        }
 
     sets.TripleShotCritical = {
-        head="Meghanada Visor +2",
-        waist="K. Kachina Belt +1",
+        head="Mummu Bonnet +2",
+        body="Mummu Jacket +2",
+        hands="Mummu Wrists +2",
+        legs="Mummu Kecks +2",
+        feet="Mummu Gamash. +2",
+        waist="Windbuffet Belt +1",
         }
 
-    sets.TrueShot = {
-        body="Nisroch Jerkin",
-        legs="Osh. Trousers +1",
-        }
+    sets.TrueShot = {}  -- Nisroch Jerkin / Osh. Trousers +1 not owned
 
 
     ------------------------------------------------------------------------------------------------
@@ -623,51 +656,51 @@ function init_gear_sets()
     sets.resting = {}
 
     sets.idle = {
-    head={ name="Lanun Tricorne +1", augments={'Enhances "Winning Streak" effect',}},
-    body="Meg. Cuirie +2",
-    hands="Meg. Gloves +2",
-    legs="Mummu Kecks +2",
-    feet="Meg. Jam. +2",
-    neck="Sanctity Necklace",
-    waist="Windbuffet Belt +1",
-    left_ear="Mache Earring +1",
-    right_ear="Mache Earring +1",
-    left_ring="Barataria Ring",
-    right_ring="Shneddick Ring",
-    back="Navarch's Mantle",
+        head="Meghanada Visor +2",
+        body="Meg. Cuirie +2",          -- set Regen
+        hands="Meg. Gloves +2",
+        legs="Meg. Chausses +2",
+        feet="Meg. Jam. +2",
+        neck="Sanctity Necklace",
+        waist="Windbuffet Belt +1",
+        ear1="Mache Earring +1",
+        ear2="Mache Earring +1",
+        ring1="Chirich Ring",           -- Regen+1
+        ring2="Rajas Ring",
+        back=gear.COR_TP_Cape,
         }
 
     sets.idle.DT = set_combine(sets.idle, {
-        head="Malignance Chapeau", --6/6
-        body="Malignance Tabard", --9/9
-        hands="Malignance Gloves", --5/5
-        legs="Malignance Tights", --7/7
-        feet="Malignance Boots", --4/4
-        neck="Warder's Charm +1",
-        ring1="Purity Ring", --0/4
-        ring2="Defending Ring", --10/10
-        back="Moonlight Cape", --6/6
+        head="Aya. Zucchetto +2",       -- Damage taken-3
+        body="Ayanmo Corazza +2",       -- Damage taken-6
+        hands="Aya. Manopolas +2",      -- Damage taken-3
+        legs="Aya. Cosciales +2",       -- Damage taken-5
+        feet="Aya. Gambieras +2",       -- Damage taken-3
+        neck="Sanctity Necklace",
+        ring1="Murky Ring",             -- Damage taken-10
+        ring2="Ayanmo Ring",            -- Damage taken-3
+        back=gear.COR_WS2_Cape,         -- Phys. dmg. taken-10
+        waist="Flume Belt",             -- Physical Damage taken-4
         })
 
     sets.idle.Refresh = set_combine(sets.idle, {
-        head=gear.Herc_Idle_head,
-        --body="Mekosu. Harness",
-        legs="Rawhide Trousers",
-        ring1={name="Stikini Ring +1", bag="wardrobe3"},
-        ring2={name="Stikini Ring +1", bag="wardrobe4"},
+        body="Jhakri Robe +2",          -- Refresh+4
+        head="Meghanada Visor +2",
+        legs="Aya. Cosciales +2",
+        ring1="Chirich Ring",
+        ring2="Rajas Ring",
         })
 
     sets.idle.Town = set_combine(sets.idle, {
-        ammo=gear.MAbullet,
-        head="Lanun Tricorne +3",
-        body="Oshosi Vest +1",
-        hands="Lanun Gants +3",
-        legs="Osh. Trousers +1",
-        feet="Lanun Bottes +3",
-        neck="Comm. Charm +2",
-        ear1="Beyla Earring",
-        ear2="Telos Earring",
-        waist="Skrymir Cord +1",
+        head="Meghanada Visor +2",
+        body=gear.Adhemar_B_body,
+        hands=gear.Adhemar_B_hands,
+        legs="Meg. Chausses +2",
+        feet="Meg. Jam. +2",
+        neck="Ocachi Gorget",
+        ear1="Mache Earring +1",
+        ear2="Mache Earring +1",
+        waist="Windbuffet Belt +1",
         })
 
 
@@ -678,318 +711,147 @@ function init_gear_sets()
     sets.defense.PDT = sets.idle.DT
 
     sets.defense.MDT = {
-        head="Malignance Chapeau", --6/6
-        body="Malignance Tabard", --9/9
-        hands="Malignance Gloves", --5/5
-        legs="Malignance Tights", --7/7
-        feet="Malignance Boots", --4/4
-        neck="Warder's Charm +1",
-        ear1="Sanare Earring",
-        ear2="Eabani Earring",
-        ring1="Purity Ring", --0/4
-        ring2="Defending Ring", --10/10
-        back=gear.COR_SNP_Cape,
-        waist="Carrier's Sash",
+        head="Aya. Zucchetto +2",
+        body="Ayanmo Corazza +2",
+        hands="Aya. Manopolas +2",
+        legs="Aya. Cosciales +2",
+        feet="Aya. Gambieras +2",
+        neck="Sanctity Necklace",
+        ear1="Mache Earring +1",
+        ear2="Sortiarius Earring",
+        ring1="Murky Ring",             -- Damage taken-10
+        ring2="Ayanmo Ring",            -- Damage taken-3
+        back=gear.COR_WS2_Cape,         -- Phys. dmg. taken-10
+        waist="Flume Belt",
         }
 
-    sets.Kiting = {legs="Carmine Cuisses +1"}
+    sets.Kiting = {feet="Meg. Jam. +2"}  -- no Carmine Cuisses owned; Meghanada feet for movement
 
 
     ------------------------------------------------------------------------------------------------
     ---------------------------------------- Engaged Sets ------------------------------------------
     ------------------------------------------------------------------------------------------------
 
-    -- Variations for TP weapon and (optional) offense/defense modes.  Code will fall back on previous
-    -- sets if more refined versions aren't defined.
-    -- If you create a set with both offense and defense modes, the offense mode should be first.
-    -- EG: sets.engaged.Dagger.Accuracy.Evasion
-
     sets.engaged = {
-    head="Meghanada Visor +2",
-    body="Meg. Cuirie +2",
-    hands="Meg. Gloves +2",
-    legs="Mummu Kecks +2",
-    feet="Meg. Jam. +2",
-    neck="Sanctity Necklace",
-    waist="Windbuffet Belt +1",
-    left_ear="Mache Earring +1",
-    right_ear="Mache Earring +1",
-    left_ring="Epona's Ring",
-    right_ring="Mummu Ring",
-    back="Navarch's Mantle"
+        ammo=gear.RAbullet,
+        head="Meghanada Visor +2",      -- Acc+48 Atk+44
+        body=gear.Adhemar_B_body,       -- TA+4 / DW+6 / Acc+35
+        hands=gear.Adhemar_B_hands,     -- TA+4 / Store TP+7 / Acc+32
+        legs="Meg. Chausses +2",        -- TA+5 / Acc+49
+        feet="Meg. Jam. +2",            -- Snapshot+10 / Acc+46
+        neck="Sanctity Necklace",       -- Acc+10 Atk+10
+        ear1="Mache Earring +1",        -- Acc+10 DEX+8
+        ear2="Mache Earring +1",
+        ring1="Rajas Ring",             -- Store TP+5
+        ring2="Epona's Ring",           -- DA+3 / TA+3
+        back=gear.COR_TP_Cape,          -- Acc+20 Atk+20
+        waist="Windbuffet Belt +1",     -- TA+2 / QA+2
         }
 
     sets.engaged.LowAcc = set_combine(sets.engaged, {
-        head="Dampening Tam",
-        hands=gear.Adhemar_A_hands,
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        neck="Combatant's Torque",
+        head="Mummu Bonnet +2",
+        ring1="Chirich Ring",
         })
 
     sets.engaged.MidAcc = set_combine(sets.engaged.LowAcc, {
-        ear2="Telos Earring",
-        ring1="Regal Ring",
-        ring2="Ilabrat Ring",
-        waist="Kentarch Belt +1",
+        head="Aya. Zucchetto +2",
+        body="Ayanmo Corazza +2",
+        legs="Aya. Cosciales +2",
+        ear2="Mache Earring +1",
+        ring1="Ayanmo Ring",
+        ring2="Chirich Ring",
         })
 
     sets.engaged.HighAcc = set_combine(sets.engaged.MidAcc, {
-        head="Carmine Mask +1",
-        hands="Gazu Bracelet +1",
-        ear1="Mache Earring +1",
-        ear2="Odr Earring",
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
-        waist="Olseni Belt",
+        head="Shned. Chapeau +1",
+        body="Shned. Tabard +1",
+        hands="Shned. Gloves +1",
+        legs="Shned. Tights +1",
+        feet="Shned. Boots +1",
+        neck="Peacock Amulet",
+        ring1="Ayanmo Ring",
+        ring2="Ayanmo Ring",
         })
 
     sets.engaged.STP = set_combine(sets.engaged, {
-        head=gear.Herc_STP_head,
-        feet="Carmine Greaves +1",
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
+        head="Meghanada Visor +2",
+        neck="Ocachi Gorget",
+        ring1="Chirich Ring",
+        ring2="Rajas Ring",
         })
 
-    -- * DNC Subjob DW Trait: +15%
-    -- * NIN Subjob DW Trait: +25%
-
-    -- No Magic Haste (74% DW to cap)
+    -- Dual Wield (Naegling + Rostam). DW from Adhemar body (+6) and, when more DW is
+    -- needed (lower magic haste tiers), Taeon Boots (+4).
     sets.engaged.DW = {
-
-    ammo="Adlivun Bullet",
-    head="Meghanada Visor +2",
-    body="Meg. Cuirie +2",
-    hands="Meg. Gloves +2",
-    legs="Mummu Kecks +2",
-    feet="Meg. Jam. +2",
-    neck="Sanctity Necklace",
-    waist="Windbuffet Belt +1",
-    left_ear="Mache Earring +1",
-    right_ear="Mache Earring +1",
-    left_ring="Epona's Ring",
-    right_ring="Mummu Ring",
-    back="Navarch's Mantle"
-      } -- 48%
-
-    sets.engaged.DW.LowAcc = set_combine(sets.engaged.DW, {
-        head="Dampening Tam",
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        neck="Combatant's Torque",
-        })
-
-    sets.engaged.DW.MidAcc = set_combine(sets.engaged.DW.LowAcc, {
-        hands=gear.Adhemar_A_hands,
-        ear1="Cessance Earring",
-        ear2="Telos Earring",
-        ring1="Regal Ring",
-        ring2="Ilabrat Ring",
-        waist="Kentarch Belt +1",
-        })
-
-    sets.engaged.DW.HighAcc = set_combine(sets.engaged.DW.MidAcc, {
-        head="Carmine Mask +1",
-        hands="Gazu Bracelet +1",
-        ear1="Mache Earring +1",
-        ear2="Odr Earring",
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
-        waist="Olseni Belt",
-        })
-
-    sets.engaged.DW.STP = set_combine(sets.engaged.DW, {
-        head=gear.Herc_STP_head,
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
-        })
-
-    -- 15% Magic Haste (67% DW to cap)
-    sets.engaged.DW.LowHaste = {
         ammo=gear.RAbullet,
-        head=gear.Adhemar_B_head,
-        body=gear.Adhemar_B_body, --6
-        hands="Floral Gauntlets", --5
-        legs="Carmine Cuisses +1", --6
-        feet=gear.Taeon_DW_feet, --9
-        neck="Iskur Gorget",
-        ear1="Suppanomimi", --5
-        ear2="Eabani Earring", --4
-        ring1="Hetairoi Ring",
-        ring2="Epona's Ring",
-        back=gear.COR_TP_Cape,
-        waist="Reiki Yotai", --7
-        } -- 42%
-
-    sets.engaged.DW.LowAcc.LowHaste = set_combine(sets.engaged.DW.LowHaste, {
-        head="Dampening Tam",
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        neck="Combatant's Torque",
-        })
-
-    sets.engaged.DW.MidAcc.LowHaste = set_combine(sets.engaged.DW.LowAcc.LowHaste, {
-        hands=gear.Adhemar_A_hands,
-        ear2="Telos Earring",
-        ring1="Regal Ring",
-        ring2="Ilabrat Ring",
-        waist="Kentarch Belt +1",
-        })
-
-    sets.engaged.DW.HighAcc.LowHaste = set_combine(sets.engaged.DW.MidAcc.LowHaste, {
-        head="Carmine Mask +1",
-        hands="Gazu Bracelet +1",
-        ear1="Mache Earring +1",
-        ear2="Odr Earring",
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
-        waist="Olseni Belt",
-        })
-
-    sets.engaged.DW.STP.LowHaste = set_combine(sets.engaged.DW.LowHaste, {
-        head=gear.Herc_STP_head,
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
-        })
-
-    -- 30% Magic Haste (56% DW to cap)
-    sets.engaged.DW.MidHaste = {
-        ammo=gear.RAbullet,
-        head=gear.Adhemar_B_head,
-        body=gear.Adhemar_B_body, --6
+        head="Meghanada Visor +2",
+        body=gear.Adhemar_B_body,       -- Dual Wield+6
         hands=gear.Adhemar_B_hands,
-        legs="Samnuha Tights",
-        feet=gear.Taeon_DW_feet, --9
-        neck="Iskur Gorget",
-        ear1="Suppanomimi", --5
-        ear2="Eabani Earring", --4
-        ring1="Hetairoi Ring",
-        ring2="Epona's Ring",
-        back=gear.COR_TP_Cape,
-        waist="Reiki Yotai", --7
-        } -- 31%
-
-    sets.engaged.DW.LowAcc.MidHaste = set_combine(sets.engaged.DW.MidHaste, {
-        head="Dampening Tam",
-        hands=gear.Adhemar_A_hands,
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        neck="Combatant's Torque",
-        })
-
-    sets.engaged.DW.MidAcc.MidHaste = set_combine(sets.engaged.DW.LowAcc.MidHaste, {
         legs="Meg. Chausses +2",
-        ear2="Telos Earring",
-        ring1="Regal Ring",
-        ring2="Ilabrat Ring",
-        waist="Kentarch Belt +1",
-        })
-
-    sets.engaged.DW.HighAcc.MidHaste = set_combine(sets.engaged.DW.MidAcc.MidHaste, {
-        head="Carmine Mask +1",
-        hands="Gazu Bracelet +1",
-        legs="Carmine Cuisses +1",
+        feet="Meg. Jam. +2",
+        neck="Sanctity Necklace",
         ear1="Mache Earring +1",
-        ear2="Odr Earring",
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
-        waist="Olseni Belt",
-        })
-
-    sets.engaged.DW.STP.MidHaste = set_combine(sets.engaged.DW.MidHaste, {
-        head=gear.Herc_STP_head,
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
-        })
-
-    -- 35% Magic Haste (51% DW to cap)
-    sets.engaged.DW.HighHaste = {
-        ammo=gear.RAbullet,
-        head=gear.Adhemar_B_head,
-        body=gear.Adhemar_B_body, --6
-        hands=gear.Adhemar_B_hands,
-        legs="Samnuha Tights",
-        feet=gear.Herc_TA_feet,
-        neck="Iskur Gorget",
-        ear1="Suppanomimi", --5
-        ear2="Eabani Earring", --4
-        ring1="Hetairoi Ring",
-        ring2="Epona's Ring",
-        back=gear.COR_TP_Cape,
-        waist="Reiki Yotai", --7
-        } -- 27%
-
-    sets.engaged.DW.LowAcc.HighHaste = set_combine(sets.engaged.DW.HighHaste, {
-        head="Dampening Tam",
-        hands=gear.Adhemar_A_hands,
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        neck="Combatant's Torque",
-        })
-
-    sets.engaged.DW.MidAcc.HighHaste = set_combine(sets.engaged.DW.LowAcc.HighHaste, {
-        legs="Meg. Chausses +2",
-        ear2="Telos Earring",
-        ring1="Regal Ring",
-        ring2="Ilabrat Ring",
-        waist="Kentarch Belt +1",
-        })
-
-    sets.engaged.DW.HighAcc.HighHaste = set_combine(sets.engaged.DW.MidAcc.HighHaste, {
-        head="Carmine Mask +1",
-        hands="Gazu Bracelet +1",
-        legs="Carmine Cuisses +1",
-        ear1="Mache Earring +1",
-        ear2="Odr Earring",
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
-        waist="Olseni Belt",
-        })
-
-    sets.engaged.DW.STP.HighHaste = set_combine(sets.engaged.DW.HighHaste, {
-        head=gear.Herc_STP_head,
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
-        })
-
-    -- 45% Magic Haste (36% DW to cap)
-    sets.engaged.DW.MaxHaste = {
-        ammo=gear.RAbullet,
-        head=gear.Adhemar_B_head,
-        body=gear.Adhemar_B_body, --6
-        hands=gear.Adhemar_B_hands,
-        legs="Samnuha Tights",
-        feet=gear.Herc_TA_feet,
-        neck="Iskur Gorget",
-        ear1="Suppanomimi", --5
-        ear2="Telos Earring",
-        ring1="Hetairoi Ring",
+        ear2="Mache Earring +1",
+        ring1="Rajas Ring",
         ring2="Epona's Ring",
         back=gear.COR_TP_Cape,
         waist="Windbuffet Belt +1",
-        } -- 11%
+        }
 
-    sets.engaged.DW.LowAcc.MaxHaste = set_combine(sets.engaged.DW.MaxHaste, {
-        head="Dampening Tam",
-        hands=gear.Adhemar_A_hands,
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        waist="Kentarch Belt +1",
+    sets.engaged.DW.LowAcc = set_combine(sets.engaged.DW, {
+        head="Mummu Bonnet +2",
+        ring1="Chirich Ring",
+        })
+    sets.engaged.DW.MidAcc = set_combine(sets.engaged.DW.LowAcc, {
+        head="Aya. Zucchetto +2",
+        body="Ayanmo Corazza +2",
+        legs="Aya. Cosciales +2",
+        ring1="Ayanmo Ring",
+        ring2="Chirich Ring",
+        })
+    sets.engaged.DW.HighAcc = set_combine(sets.engaged.DW.MidAcc, {
+        head="Shned. Chapeau +1",
+        body="Shned. Tabard +1",
+        hands="Shned. Gloves +1",
+        legs="Shned. Tights +1",
+        feet="Shned. Boots +1",
+        neck="Peacock Amulet",
+        ring1="Ayanmo Ring",
+        ring2="Ayanmo Ring",
+        })
+    sets.engaged.DW.STP = set_combine(sets.engaged.DW, {
+        neck="Ocachi Gorget",
+        ring1="Chirich Ring",
+        ring2="Rajas Ring",
         })
 
-    sets.engaged.DW.MidAcc.MaxHaste = set_combine(sets.engaged.DW.LowAcc.MaxHaste, {
-        legs="Meg. Chausses +2",
-        neck="Combatant's Torque",
-        ear1="Cessance Earring",
-        ring1="Regal Ring",
-        ring2="Ilabrat Ring",
-        })
+    -- 15% Magic Haste (more DW needed): add Taeon Boots (DW+4)
+    sets.engaged.DW.LowHaste = set_combine(sets.engaged.DW, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.LowAcc.LowHaste = set_combine(sets.engaged.DW.LowAcc, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.MidAcc.LowHaste = set_combine(sets.engaged.DW.MidAcc, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.HighAcc.LowHaste = set_combine(sets.engaged.DW.HighAcc, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.STP.LowHaste = set_combine(sets.engaged.DW.STP, {feet=gear.Taeon_DW_feet})
 
-    sets.engaged.DW.HighAcc.MaxHaste = set_combine(sets.engaged.DW.MidAcc.MaxHaste, {
-        head="Carmine Mask +1",
-        hands="Gazu Bracelet +1",
-        legs="Carmine Cuisses +1",
-        ear1="Mache Earring +1",
-        ear2="Odr Earring",
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
-        waist="Olseni Belt",
-        })
+    -- 30% Magic Haste: still use Taeon Boots for DW
+    sets.engaged.DW.MidHaste = set_combine(sets.engaged.DW, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.LowAcc.MidHaste = set_combine(sets.engaged.DW.LowAcc, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.MidAcc.MidHaste = set_combine(sets.engaged.DW.MidAcc, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.HighAcc.MidHaste = set_combine(sets.engaged.DW.HighAcc, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.STP.MidHaste = set_combine(sets.engaged.DW.STP, {feet=gear.Taeon_DW_feet})
 
-    sets.engaged.DW.STP.MaxHaste = set_combine(sets.engaged.DW.MaxHaste, {
-        head=gear.Herc_STP_head,
-        feet="Carmine Greaves +1",
-        ring1={name="Chirich Ring +1", bag="wardrobe3"},
-        ring2={name="Chirich Ring +1", bag="wardrobe4"},
-        })
+    -- 35% Magic Haste: borderline; keep DW feet
+    sets.engaged.DW.HighHaste = set_combine(sets.engaged.DW, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.LowAcc.HighHaste = set_combine(sets.engaged.DW.LowAcc, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.MidAcc.HighHaste = set_combine(sets.engaged.DW.MidAcc, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.HighAcc.HighHaste = set_combine(sets.engaged.DW.HighAcc, {feet=gear.Taeon_DW_feet})
+    sets.engaged.DW.STP.HighHaste = set_combine(sets.engaged.DW.STP, {feet=gear.Taeon_DW_feet})
+
+    -- 45%+ Magic Haste (DW nearly capped from haste): drop DW feet, use Meghanada feet
+    sets.engaged.DW.MaxHaste = set_combine(sets.engaged.DW, {feet="Meg. Jam. +2"})
+    sets.engaged.DW.LowAcc.MaxHaste = set_combine(sets.engaged.DW.LowAcc, {feet="Meg. Jam. +2"})
+    sets.engaged.DW.MidAcc.MaxHaste = set_combine(sets.engaged.DW.MidAcc, {feet="Meg. Jam. +2"})
+    sets.engaged.DW.HighAcc.MaxHaste = set_combine(sets.engaged.DW.HighAcc, {feet="Meg. Jam. +2"})
+    sets.engaged.DW.STP.MaxHaste = set_combine(sets.engaged.DW.STP, {feet="Meg. Jam. +2"})
 
     sets.engaged.DW.MaxHastePlus = set_combine(sets.engaged.DW.MaxHaste, {back=gear.COR_DW_Cape})
     sets.engaged.DW.LowAcc.MaxHastePlus = set_combine(sets.engaged.DW.LowAcc.MaxHaste, {back=gear.COR_DW_Cape})
@@ -1003,11 +865,11 @@ function init_gear_sets()
     ------------------------------------------------------------------------------------------------
 
     sets.engaged.Hybrid = {
-        head="Malignance Chapeau", --6/6
-        body="Malignance Tabard", --9/9
-        hands="Malignance Gloves", --5/5
-        legs="Malignance Tights", --7/7
-        feet="Malignance Boots", --4/4
+        head="Aya. Zucchetto +2",       -- Damage taken-3
+        body="Ayanmo Corazza +2",       -- Damage taken-6
+        hands="Aya. Manopolas +2",      -- Damage taken-3
+        legs="Aya. Cosciales +2",       -- Damage taken-5
+        feet="Aya. Gambieras +2",       -- Damage taken-3
         }
 
     sets.engaged.DT = set_combine(sets.engaged, sets.engaged.Hybrid)
@@ -1038,7 +900,7 @@ function init_gear_sets()
     sets.engaged.DW.LowAcc.DT.HighHaste = set_combine(sets.engaged.DW.LowAcc.HighHaste, sets.engaged.Hybrid)
     sets.engaged.DW.MidAcc.DT.HighHaste = set_combine(sets.engaged.DW.MidAcc.HighHaste, sets.engaged.Hybrid)
     sets.engaged.DW.HighAcc.DT.HighHaste = set_combine(sets.engaged.DW.HighAcc.HighHaste, sets.engaged.Hybrid)
-    sets.engaged.DW.STP.DT.HighHaste = set_combine(sets.engaged.DW.HighHaste.STP, sets.engaged.Hybrid)
+    sets.engaged.DW.STP.DT.HighHaste = set_combine(sets.engaged.DW.STP.HighHaste, sets.engaged.Hybrid)
 
     sets.engaged.DW.DT.MaxHaste = set_combine(sets.engaged.DW.MaxHaste, sets.engaged.Hybrid)
     sets.engaged.DW.LowAcc.DT.MaxHaste = set_combine(sets.engaged.DW.LowAcc.MaxHaste, sets.engaged.Hybrid)
@@ -1058,35 +920,27 @@ function init_gear_sets()
     ------------------------------------------------------------------------------------------------
 
     sets.buff.Doom = {
-        neck="Nicander's Necklace", --20
-        ring1={name="Eshmun's Ring", bag="wardrobe3"}, --20
-        ring2={name="Eshmun's Ring", bag="wardrobe4"}, --20
-        waist="Gishdubar Sash", --10
+        ammo="Staunch Tathlum",         -- Resistance to all status ailments +10
+        neck="Sanctity Necklace",
+        ring1="Murky Ring",
+        ring2="Ayanmo Ring",
+        waist="Flume Belt",
         }
-
-    sets.FullTP = {ear1="Crematio Earring"}
-    sets.Obi = {waist="Hachirin-no-Obi"}
+    sets.FullTP = {ear1="Crematio Earring"}  -- Crematio not owned; harmless no-op when missing
+    sets.Obi = {waist="Hachirin-no-Obi"}     -- not owned; obi logic becomes a no-op
     -- sets.CP = {back="Mecisto. Mantle"}
     --sets.Reive = {neck="Ygnas's Resolve +1"}
 
-    sets.TreasureHunter = {head="Volte Cap", hands=gear.Herc_TH_hands, feet="Volte Boots", waist="Chaac Belt"}
+    sets.TreasureHunter = {ammo="Per. Lucky Egg"}  -- TH+1 (Volte/Chaac/Herc TH not owned)
 
-    sets.DeathPenalty_M = {main={name="Rostam", bag="wardrobe3"}, sub="Tauret", ranged="Death Penalty"}
-    sets.DeathPenalty_M.Acc = {main={name="Rostam", bag="wardrobe3"}, sub={name="Rostam", bag="wardrobe"}, ranged="Death Penalty"}
-    sets.DeathPenalty_R = {main="Lanun Knife", sub="Tauret", ranged="Death Penalty"}
-    sets.DeathPenalty_R.Acc = {main="Lanun Knife", sub={name="Rostam", bag="wardrobe"}, ranged="Death Penalty"}
-    sets.Armageddon_M = {main="Naegling", sub="Tauret", ranged="Armageddon"}
-    sets.Armageddon_M.Acc = {main={name="Rostam", bag="wardrobe3"}, sub={name="Rostam", bag="wardrobe4"}, ranged="Armageddon"}
-    sets.Armageddon_R = {main="Lanun Knife", sub="Kustawi +1", ranged="Armageddon"}
-    sets.Armageddon_R.Acc = sets.Armageddon_R
-    sets.Fomalhaut_M = {main={name="Rostam", bag="wardrobe3"}, sub="Blurred Knife +1", ranged="Fomalhaut"}
-    sets.Fomalhaut_M.Acc = {main={name="Rostam", bag="wardrobe3"}, sub="Kustawi +1", ranged="Fomalhaut"}
-    sets.Fomalhaut_R = {main="Lanun Knife", sub="Kustawi +1", ranged="Fomalhaut"}
-    sets.Fomalhaut_R.Acc = sets.Fomalhaut_R
-    sets.Ataktos = {main="Naegling", sub="Blurred Knife +1", ranged="Ataktos"}
-    sets.Ataktos.Acc = {main="Naegling", sub="Demers. Degen +1", ranged="Ataktos"}
+    -- Weapon sets. Only Rostam (sword), Naegling (sword), Crepuscular Knife (dagger),
+    -- and Compensator (gun) are owned. No Death Penalty/Armageddon/Fomalhaut/Ataktos/Tauret.
+    sets.Naegling = {main="Naegling", sub="Rostam", ranged="Compensator"}
+    sets.Naegling.Acc = {main="Naegling", sub="Rostam", ranged="Compensator"}
+    sets.Dagger = {main="Crepuscular Knife", sub="Rostam", ranged="Compensator"}
+    sets.Dagger.Acc = {main="Crepuscular Knife", sub="Rostam", ranged="Compensator"}
 
-    sets.DefaultShield = {sub="Nusku Shield"}
+    sets.DefaultShield = {}  -- keep Rostam offhand; do not override with a shield
 
 end
 
