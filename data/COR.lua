@@ -109,6 +109,9 @@ function job_setup()
     elemental_ws = S{"Aeolian Edge", "Leaden Salute", "Wildfire"}
     no_shoot_ammo = S{"Animikii Bullet", "Hauksbok Bullet"}
 
+    -- Sub jobs that grant the Dual Wield trait (lets us equip a weapon in the sub slot).
+    dw_subjobs = {['NIN']=true, ['DNC']=true}
+
     include('Mote-TreasureHunter')
 
     -- For th_action_check():
@@ -259,10 +262,10 @@ function init_gear_sets()
 
     -- Ammo: only Adlivun Bullet is owned. RAcc/WS/MA/QD bullets all default to it.
     -- (gear.RAbullet / RAccbullet / WSbullet / MAbullet / QDbullet are set in user_setup())
-    gear.MeleeAmmo = "Aurgelmir Orb"  -- STR+5 DEX+5 VIT+5 Attack+7 "Store TP"+4 (sword/dagger WS do not consume ammo)
+    gear.MeleeAmmo = "Adlivun Bullet"  -- sword/dagger WS do not consume ammo; keep a real bullet equipped (NOT Aurgelmir Orb, a throwing weapon that displaces the gun)
 
     -- Capes: a single Rosmerta's Cape is owned (STR+20 / Acc+20 Atk+20 / WSD+10% / PDT-10%).
-    local Cape_WSD = {name="Rosmerta's Cape", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%','Phys. dmg. taken-10%'}}
+    local Cape_WSD = {name="Camulus's Cape"}
     gear.COR_WS1_Cape = Cape_WSD  -- magical WS (Wildfire / Leaden Salute / Aeolian Edge)
     gear.COR_WS2_Cape = Cape_WSD  -- Savage Blade
     gear.COR_WS3_Cape = Cape_WSD  -- Last Stand
@@ -317,11 +320,12 @@ function init_gear_sets()
         ear2="Mache Earring +1",
         ring1="Ayanmo Ring",               -- Damage taken-3
         ring2="Murky Ring",                -- Damage taken-10
-        back=gear.COR_TP_Cape,
+        back="Camulus's Mantle",
         waist="Flume Belt",                -- Physical Damage taken-4
         }
 
-    sets.precast.CorsairRoll.Duration = {}                 -- no roll-bonus weapon swap (keep Naegling/Rostam)
+    sets.precast.CorsairRoll.Duration = {sub="Rostam"}       -- used when sub job grants Dual Wield (/NIN, /DNC): Rostam offhand
+    sets.precast.CorsairRoll.DurationSolo = {main="Rostam"}  -- used when NOT dual wielding: Rostam in main hand
     sets.precast.CorsairRoll.LowerDelay = {}               -- Gunslinger's Cape not owned
     sets.precast.LuzafRing = {ring1="Luzaf's Ring"}        -- acquire to use Luzaf's Ring toggle
     sets.precast.FoldDoubleBust = {}                       -- Lanun Gants +3 not owned
@@ -343,7 +347,7 @@ function init_gear_sets()
         ear1="Mache Earring +1",
         ear2="Sortiarius Earring",
         ring1="Chirich Ring",
-        ring2="Rajas Ring",
+        ring2="Epona's Ring",
         back=gear.COR_TP_Cape,
         waist="Windbuffet Belt +1",
         }
@@ -364,7 +368,7 @@ function init_gear_sets()
         ear1="Mache Earring +1",
         ear2="Mache Earring +1",
         ring1="Chirich Ring",
-        ring2="Rajas Ring",
+        ring2="Epona's Ring",
         back=gear.COR_SNP_Cape,         -- Navarch's Mantle (Snapshot)
         waist="Windbuffet Belt +1",
         }
@@ -381,8 +385,9 @@ function init_gear_sets()
     ------------------------------------- Weapon Skill Sets ----------------------------------------
     ------------------------------------------------------------------------------------------------
 
-    -- Physical melee WS base (Savage Blade / Swift Blade). Sword WS do not consume ammo,
-    -- so a stat tathlum (Aurgelmir Orb) is used.
+    -- Physical melee WS base (Savage Blade / Swift Blade). Sword/dagger WS do not consume
+    -- ammo, so a real bullet is kept equipped. Do NOT use Aurgelmir Orb here: it is a
+    -- throwing weapon and putting it in ammo displaces the gun.
     sets.precast.WS = {
         ammo=gear.MeleeAmmo,
         head=gear.Herc_WSD_head,        -- WSD+5%
@@ -393,7 +398,7 @@ function init_gear_sets()
         neck="Sanctity Necklace",       -- Acc+10 Atk+10 MAB+10
         ear1="Moonshade Earring",       -- TP bonus
         ear2="Mache Earring +1",        -- DEX+8 Acc+10
-        ring1="Rajas Ring",             -- STR / Store TP+5
+        ring1="Epona's Ring",             -- Acc+6 / Store TP+5 (no STR ring owned)
         ring2="Ayanmo Ring",            -- Acc+6 Atk+6 Damage taken-3
         back=gear.COR_WS2_Cape,         -- WSD+10%
         waist="Caudata Belt",           -- Attack+15 / WS Acc+10
@@ -415,7 +420,7 @@ function init_gear_sets()
         neck="Ocachi Gorget",           -- Ranged Attack+25
         ear1="Moonshade Earring",
         ear2="Mache Earring +1",
-        ring1="Rajas Ring",
+        ring1="Epona's Ring",
         ring2="Ayanmo Ring",
         back=gear.COR_WS3_Cape,         -- WSD+10%
         waist="Caudata Belt",
@@ -459,7 +464,7 @@ function init_gear_sets()
         neck="Sanctity Necklace",
         ear1="Moonshade Earring",
         ear2="Mache Earring +1",
-        ring1="Rajas Ring",
+        ring1="Epona's Ring",
         ring2="Mummu Ring",             -- Crit rate+3
         back=gear.COR_WS2_Cape,
         waist="Caudata Belt",
@@ -521,7 +526,7 @@ function init_gear_sets()
         ear1="Mache Earring +1",
         ear2="Sortiarius Earring",
         ring1="Chirich Ring",
-        ring2="Rajas Ring",
+        ring2="Epona's Ring",
         waist="Flume Belt",
         }
 
@@ -553,7 +558,7 @@ function init_gear_sets()
         ear1="Mache Earring +1",
         ear2="Mache Earring +1",
         ring1="Chirich Ring",           -- Store TP+5
-        ring2="Rajas Ring",             -- Store TP+5
+        ring2="Epona's Ring",             -- Store TP+5
         back=gear.COR_RA_Cape,
         waist="Windbuffet Belt +1",
         }
@@ -588,7 +593,7 @@ function init_gear_sets()
         ear1="Mache Earring +1",
         ear2="Mache Earring +1",
         ring1="Chirich Ring",           -- Store TP+5
-        ring2="Rajas Ring",             -- Store TP+5
+        ring2="Epona's Ring",             -- Store TP+5
         back=gear.COR_RA_Cape,
         waist="Windbuffet Belt +1",     -- TA+2 / QA+2
         }
@@ -625,7 +630,7 @@ function init_gear_sets()
     sets.midcast.RA.STP = set_combine(sets.midcast.RA, {
         neck="Ocachi Gorget",
         ring1="Chirich Ring",
-        ring2="Rajas Ring",
+        ring2="Epona's Ring",
         })
 
     sets.TripleShot = {
@@ -660,13 +665,13 @@ function init_gear_sets()
         body="Meg. Cuirie +2",          -- set Regen
         hands="Meg. Gloves +2",
         legs="Meg. Chausses +2",
-        feet="Meg. Jam. +2",
+        feet="Herald's Gaiters",        -- Movement speed +12%
         neck="Sanctity Necklace",
         waist="Windbuffet Belt +1",
         ear1="Mache Earring +1",
         ear2="Mache Earring +1",
         ring1="Chirich Ring",           -- Regen+1
-        ring2="Rajas Ring",
+        ring2="Shneddick Ring",          -- Movement speed +18% (caps at +25% w/ Herald's Gaiters)
         back=gear.COR_TP_Cape,
         }
 
@@ -688,7 +693,7 @@ function init_gear_sets()
         head="Meghanada Visor +2",
         legs="Aya. Cosciales +2",
         ring1="Chirich Ring",
-        ring2="Rajas Ring",
+        ring2="Epona's Ring",
         })
 
     sets.idle.Town = set_combine(sets.idle, {
@@ -696,7 +701,7 @@ function init_gear_sets()
         body=gear.Adhemar_B_body,
         hands=gear.Adhemar_B_hands,
         legs="Meg. Chausses +2",
-        feet="Meg. Jam. +2",
+        feet="Herald's Gaiters",        -- Movement speed +12% in town
         neck="Ocachi Gorget",
         ear1="Mache Earring +1",
         ear2="Mache Earring +1",
@@ -725,7 +730,7 @@ function init_gear_sets()
         waist="Flume Belt",
         }
 
-    sets.Kiting = {feet="Meg. Jam. +2"}  -- no Carmine Cuisses owned; Meghanada feet for movement
+    sets.Kiting = {feet="Herald's Gaiters"}  -- Movement speed +12% (Carmine Cuisses not owned)
 
 
     ------------------------------------------------------------------------------------------------
@@ -742,7 +747,7 @@ function init_gear_sets()
         neck="Sanctity Necklace",       -- Acc+10 Atk+10
         ear1="Mache Earring +1",        -- Acc+10 DEX+8
         ear2="Mache Earring +1",
-        ring1="Rajas Ring",             -- Store TP+5
+        ring1="Epona's Ring",             -- Store TP+5
         ring2="Epona's Ring",           -- DA+3 / TA+3
         back=gear.COR_TP_Cape,          -- Acc+20 Atk+20
         waist="Windbuffet Belt +1",     -- TA+2 / QA+2
@@ -776,8 +781,7 @@ function init_gear_sets()
     sets.engaged.STP = set_combine(sets.engaged, {
         head="Meghanada Visor +2",
         neck="Ocachi Gorget",
-        ring1="Chirich Ring",
-        ring2="Rajas Ring",
+        ring1="Chirich Ring"
         })
 
     -- Dual Wield (Naegling + Rostam). DW from Adhemar body (+6) and, when more DW is
@@ -792,7 +796,7 @@ function init_gear_sets()
         neck="Sanctity Necklace",
         ear1="Mache Earring +1",
         ear2="Mache Earring +1",
-        ring1="Rajas Ring",
+        ring1="Epona's Ring",
         ring2="Epona's Ring",
         back=gear.COR_TP_Cape,
         waist="Windbuffet Belt +1",
@@ -822,7 +826,7 @@ function init_gear_sets()
     sets.engaged.DW.STP = set_combine(sets.engaged.DW, {
         neck="Ocachi Gorget",
         ring1="Chirich Ring",
-        ring2="Rajas Ring",
+        ring2="Epona's Ring",
         })
 
     -- 15% Magic Haste (more DW needed): add Taeon Boots (DW+4)
@@ -935,10 +939,10 @@ function init_gear_sets()
 
     -- Weapon sets. Only Rostam (sword), Naegling (sword), Crepuscular Knife (dagger),
     -- and Compensator (gun) are owned. No Death Penalty/Armageddon/Fomalhaut/Ataktos/Tauret.
-    sets.Naegling = {main="Naegling", sub="Rostam", ranged="Compensator"}
-    sets.Naegling.Acc = {main="Naegling", sub="Rostam", ranged="Compensator"}
-    sets.Dagger = {main="Crepuscular Knife", sub="Rostam", ranged="Compensator"}
-    sets.Dagger.Acc = {main="Crepuscular Knife", sub="Rostam", ranged="Compensator"}
+    sets.Naegling = {main="Naegling", sub="Rostam"}
+    sets.Naegling.Acc = {main="Naegling", sub="Rostam"}
+    sets.Dagger = {main="Crepuscular Knife", sub="Rostam"}
+    sets.Dagger.Acc = {main="Crepuscular Knife", sub="Rostam"}
 
     sets.DefaultShield = {}  -- keep Rostam offhand; do not override with a shield
 
@@ -977,8 +981,16 @@ end
 
 function job_post_precast(spell, action, spellMap, eventArgs)
     if (spell.type == 'CorsairRoll' or spell.english == "Double-Up") then
-        if player.status ~= 'Engaged' and state.WeaponLock.value == false then
-            equip(sets.precast.CorsairRoll.Duration)
+        -- Equip Rostam for its Phantom Roll bonus. Placement depends on whether the
+        -- sub job grants Dual Wield (only /NIN and /DNC can offhand a weapon).
+        if dw_subjobs[player.sub_job] then
+            if player.equipment.sub ~= "Rostam" then
+                equip(sets.precast.CorsairRoll.Duration)       -- {sub="Rostam"}
+            end
+        else
+            if player.equipment.main ~= "Rostam" then
+                equip(sets.precast.CorsairRoll.DurationSolo)   -- {main="Rostam"}
+            end
         end
         if state.LuzafRing.value then
             equip(sets.precast.LuzafRing)
@@ -1142,9 +1154,10 @@ function job_update(cmdParams, eventArgs)
 end
 
 function update_combat_form()
-    if DW == true then
+    -- Dual Wield capability comes from the sub job (/NIN or /DNC), not from gear.
+    if dw_subjobs[player.sub_job] then
         state.CombatForm:set('DW')
-    elseif DW == false then
+    else
         state.CombatForm:reset()
     end
 end
@@ -1418,7 +1431,14 @@ function do_bullet_checks(spell, spellMap, eventArgs)
         end
     end
 
-    local available_bullets = player.inventory[bullet_name] or player.wardrobe[bullet_name]
+    -- Search inventory and all wardrobe bags for the ammo (bullets may live in any wardrobe).
+    local available_bullets
+    for _, bag in ipairs({'inventory','wardrobe','wardrobe2','wardrobe3','wardrobe4','wardrobe5','wardrobe6','wardrobe7','wardrobe8'}) do
+        if player[bag] and player[bag][bullet_name] then
+            available_bullets = player[bag][bullet_name]
+            break
+        end
+    end
 
     -- If no ammo is available, give appropriate warning and end.
     if not available_bullets then
@@ -1513,13 +1533,16 @@ function check_gear()
 end
 
 function check_weaponset()
-    if state.OffenseMode.value == 'LowAcc' or state.OffenseMode.value == 'MidAcc' or state.OffenseMode.value == 'HighAcc' then
-        equip(sets[state.WeaponSet.current].Acc)
-    else
-        equip(sets[state.WeaponSet.current])
+    local ws = sets[state.WeaponSet.current]
+    if (state.OffenseMode.value == 'LowAcc' or state.OffenseMode.value == 'MidAcc' or state.OffenseMode.value == 'HighAcc') and ws.Acc then
+        ws = ws.Acc
     end
-    if player.sub_job ~= 'NIN' and player.sub_job ~= 'DNC' then
-        equip(sets.DefaultShield)
+    if dw_subjobs[player.sub_job] then
+        -- Sub job grants Dual Wield: equip main + Rostam offhand + ranged.
+        equip(ws)
+    else
+        -- No Dual Wield from sub job: single-wield the main weapon + ranged (no offhand).
+        equip({main=ws.main, ranged=ws.ranged})
     end
 end
 

@@ -842,7 +842,8 @@ sets.SavageBlade = {
     sets.Utility.TH = {
         waist = "Chaac Belt",
 		legs = HerculeanLegs.TH,
-        feet = HerculeanFeet.TH
+        feet = HerculeanFeet.TH,
+        ring2 = "Hoxne Ring"
     }
 	--Comes on when slept, terrored, stunned, and petrified--
     --Capped DT and -42% MDT, assumes shell etc may be gone after being unable to act, but doesn't really care--
